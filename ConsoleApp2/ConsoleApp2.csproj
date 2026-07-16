@@ -141,6 +141,8 @@
     <Compile Include="Hostiles.cs" />
     <Compile Include="Player.cs" />
     <Compile Include="Program.cs" />
+	<Compile Include="Story.cs"/>
+	<Compile Include="Dices.cs"/>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

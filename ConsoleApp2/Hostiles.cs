@@ -10,22 +10,21 @@ namespace ConsoleApp2
     {
 
         public string name;
-        public int hp = 10, def = 10, atk = 2;
+        public int hp = 10, def = 10, atk = 1;
 
         public Hostiles(string hostileName)
         {
             name = hostileName;
         }
-        string attackMessage = "You attacked!";
-        string defendMessage = "You blocked!";
-        string healMessage = "You healed yourself";
+       
 
-        public void _EnemyAttack()
-        {
-            Console.WriteLine("This unit has attacked you!");
 
-        }
+        //await Player.ControlledText($"Watch out, {player1.name}!");
+        //await Player.ControlledText($"A(n) {enemy.name} has appeared!");
+        //enemy._EnemyAttack();
+        //    await Task.Delay(1000);
 
+        //await Player.ControlledText("What will you do now?");
     }
 }
         

@@ -14,33 +14,38 @@ namespace ConsoleApp2
         static void Calculator()
         {
             //Simple Calculator Project
+            //Events.ControlledText("Hey, You're using a calculator right now.");
+            //
+
             Console.WriteLine("Enter two numbers");
             int firstInput = int.Parse(Console.ReadLine());
             int secondInput = int.Parse(Console.ReadLine());
-
+            //
             Console.WriteLine("Type which operator you need.");
-            String operation = Console.ReadLine();
+            string operation = Console.ReadLine().ToLower();
+            //
             switch (operation)
             {
                 case "+":
+                case "addition":
                     int sum = firstInput + secondInput;
                     Console.WriteLine($"{firstInput} {operation} {secondInput} equals to {sum}");
-
                     break;
 
                 case "-":
+                case "subtraction":
                     int difference = firstInput - secondInput;
                     Console.WriteLine($"{firstInput} {operation} {secondInput} equals to {difference}");
-
                     break;
 
                 case "*":
+                case "multiplication":
                     int product = firstInput * secondInput;
                     Console.WriteLine($"{firstInput} {operation} {secondInput} equals to {product}");
-
                     break;
 
                 case "/":
+                case "division":
                     if (secondInput == 0)
                     {
                         Console.WriteLine("Cannot be divided by 0!");
@@ -50,41 +55,21 @@ namespace ConsoleApp2
                         double quotient = (double)firstInput / secondInput;
                         Console.WriteLine($"{firstInput} / {secondInput} equals to {quotient}");
                     }
-
                     break;
 
                 default:
                     Console.WriteLine("You didn't input an operator.");
                     break;
             }
-
-
         }
 
         static async Task Main(string[] args)
         {
 
-            Player player1 = new Player();
-            Hostiles enemy = new Hostiles("Goblin");
-
-            await Player.ControlledText("Your story begins here.", 52);
-
-            await Player.ControlledText("Hello, adventurer!\nWhat is your name, adventurer?");
-            do
-            {
-                player1.name = Console.ReadLine();
-            } while (string.IsNullOrWhiteSpace(player1.name));//Necessary? Don't know but it's fine to keep, I think
-
-            await Player.ControlledText($"Ah, {player1.name}, rolls of the tongue!");
-
-            await Player.ControlledText("Well, I'm your guide for now in this forest.");
-
-            await Player.ControlledText($"Watch out, {player1.name}!");
-            await Player.ControlledText($"A(n) {enemy.name} has appeared!");
-            enemy._EnemyAttack();
-            await Task.Delay(1000);
-
-            await Player.ControlledText("What will you do now?");
+            //Calculator();
+            Player player = new Player();
+            //await Story.Introduction(player);
+            await Story.GoblinEncounter(player);
 
             /*
             int[] randomNumbers = { 6, 63, 123, 5, 2, 78, 34, 23, 11, 57, 12, 99, 1, 45, 87 };
@@ -110,7 +95,10 @@ namespace ConsoleApp2
             {
                 Console.WriteLine($"{number2} is larger than {number1}");
             }
+            //////
 
+            //////
+            //What the fuck did this bozo do?
             Console.WriteLine("Alright, How about we try to use the Math expressions.");
             Console.WriteLine("Enter 2 numbers.");
             int mathNumber1 = int.Parse(Console.ReadLine());
@@ -130,7 +118,7 @@ namespace ConsoleApp2
             //string role = Console.ReadLine().ToLower();
             //int age = int.Parse(Console.ReadLine());
             //string membership = Console.ReadLine().ToLower();
-
+            //
 
             
             //  A person gets access if any of these are true:
@@ -195,8 +183,8 @@ namespace ConsoleApp2
                 Console.WriteLine($"{n} x {i} = {result}");    
             }
             */
-            /*Calculator();
 
+            /*
             Console.WriteLine("The following is ignored but for expansion!");
 
             Console.WriteLine("Input something.");
@@ -218,6 +206,7 @@ namespace ConsoleApp2
                 }
             }
             */
+
             /*Make a 2d square/rectangle using nested loops
             Console.WriteLine("How many rows?");
             int rows = int.Parse(Console.ReadLine());
@@ -234,85 +223,9 @@ namespace ConsoleApp2
                 }
                 Console.WriteLine();
             }
+
+            GuessingGame();
             */
-
-            //array sort
-
-            //GuessingGame();
         }
-        //classes and others
-
-        //Guessing Game
-        public static void GuessingGame()
-            {
-                Random random = new Random();
-                bool playAgain = false;
-                bool correctGuess = false;
-                int i;
-                //Console.Write(brandom);
-
-                Console.WriteLine("NUMBER GUESSING GAME!");
-                Console.WriteLine("Hey, guess the number between 1-100.");
-                do
-                {
-                    int brandom = random.Next(1, 100);
-                    for (i = 0; i < 5; i++)
-                    {
-                        int guess = int.Parse(Console.ReadLine());
-
-                        if (guess < brandom)
-                        {
-                            Console.WriteLine("Wrong, Too low");
-                        }
-                        else if (guess > brandom)
-                        {
-                            Console.WriteLine("Wrong, Too high.");
-                        }
-                        else
-                        {
-                            Console.WriteLine($"HOORAY");
-                            Console.WriteLine($"Good job, you guessed it. {brandom} \n");
-                            correctGuess = true;
-                            break;
-                        }
-                    }
-                    if (!correctGuess)
-                    {
-                        Console.WriteLine("Welp! You lost\n Wanna play again?");
-                        string retry = Console.ReadLine().ToLower();
-                        if (retry == "yes" || retry == "y")
-                        {
-                            Console.WriteLine("Another Round!");
-                            playAgain = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("GG, bro!");
-                            break;
-                        }
-                    }
-                } while (playAgain);
-            }
-
-
-
-
-        //private static void RandomInt(Random randomObj)
-        //{
-        //    Console.WriteLine();
-        //    byte[] values = new byte[1];
-        //    randomObj.NextBytes(values);
-
-        //    //foreach (int value in values)
-        //    //{
-        //    //    Console.Write(value);
-        //    //    Console.WriteLine();
-        //    //}for having multiples
-
-        //}
-
-            
-        
-        
     }
 }
