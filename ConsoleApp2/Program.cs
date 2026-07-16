@@ -64,27 +64,7 @@ namespace ConsoleApp2
         static async Task Main(string[] args)
         {
 
-            Player player1 = new Player();
-            Hostiles enemy = new Hostiles("Goblin");
-
-            await Player.ControlledText("Your story begins here.", 52);
-
-            await Player.ControlledText("Hello, adventurer!\nWhat is your name, adventurer?");
-            do
-            {
-                player1.name = Console.ReadLine();
-            } while (string.IsNullOrWhiteSpace(player1.name));//Necessary? Don't know but it's fine to keep, I think
-
-            await Player.ControlledText($"Ah, {player1.name}, rolls of the tongue!");
-
-            await Player.ControlledText("Well, I'm your guide for now in this forest.");
-
-            await Player.ControlledText($"Watch out, {player1.name}!");
-            await Player.ControlledText($"A(n) {enemy.name} has appeared!");
-            enemy._EnemyAttack();
-            await Task.Delay(1000);
-
-            await Player.ControlledText("What will you do now?");
+            Console.Write("Text");
 
             /*
             int[] randomNumbers = { 6, 63, 123, 5, 2, 78, 34, 23, 11, 57, 12, 99, 1, 45, 87 };

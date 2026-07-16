@@ -11,15 +11,35 @@ namespace ConsoleApp2
        
         public string name;
         int hp = 10, def = 10, atk = 2;
-        public void playerOptions()
+
+        public void playerOptions(string option)
         {
-            string attackMessage = "You attacked!";
-            string defendMessage = "You blocked!";
-            string healMessage = "You healed yourself";
+            Console.WriteLine("Attack\tDefend");
+            Console.WriteLine("Heal\tInventory");
 
+            switch (option) {
 
+                case    "attack":
+                    Console.WriteLine("You attacked!");
+                    break;
 
-        }
+                case    "defend":
+                case    "block":
+                    Console.WriteLine("You blocked!");
+                    break;
+
+                case    "heal":
+                    Console.WriteLine("You healed yourself.");
+
+                case "inventory":
+                    Console.WriteLine("You open your inventory.");
+                    break;
+                default:
+                    Console.WriteLine("Invalid Option");
+                    break;
+            }
+
+        
         public static async Task ControlledText(string text, int speed = 50)
         {
 
